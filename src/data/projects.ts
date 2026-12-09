@@ -37,8 +37,37 @@ import treatsure_home_scroll from '../assets/projects/treatsure/home-scroll.webp
 import treatsure_home_scroll_2 from '../assets/projects/treatsure/home-scroll-2.webp';
 import treatsure_our_journey from '../assets/projects/treatsure/our-journey.webp';
 import treatsure_mobile from '../assets/projects/treatsure/mobile.webp';
+import daylings_home from '../assets/projects/daylings/home.webp';
+import daylings_avatar from '../assets/projects/daylings/avatar.webp';
+import daylings_quest_board from '../assets/projects/daylings/quest-board.webp';
+import daylings_trophy from '../assets/projects/daylings/trophy.webp';
+import daylings_google_singapore from '../assets/projects/daylings/google-singapore.webp';
 
 export const projects: Project[] = [
+  {
+    slug: "daylings",
+    title: "Daylings",
+    tagline: "A cosy pixel life-sim where your character and its world grow from what you really did today.",
+    status: "shipped",
+    kind: "hackathon",
+    role: "Co-builder: backend, Gemini integration, deployment",
+    org: "JustBuildLah with Gemini · Google Singapore",
+    start: "2026-12",
+    end: "2026-12",
+    team: 2,
+    stack: ["React", "TypeScript", "FastAPI", "Gemini API", "Cloud Run", "Firestore"],
+    links: [{"label": "Play it", "href": "https://daylings.kohqingjia.io", "kind": "live"}, {"label": "Source on GitHub", "href": "https://github.com/kohqingjia/qjxseljbl", "kind": "repo"}],
+    featured: true,
+    order: 4,
+    sprite: "placeholder.svg", // TODO(Codex): draw public/sprites/daylings.svg, then remove this line
+    cover: { src: daylings_home, alt: "Daylings home room: a pixel character beside a desk, bed and window, with the quest list and action dock", width: 1600, height: 900 },
+    gallery: [{ src: daylings_avatar, alt: "Sign-up screen showing a pixel portrait drawn from a photo", width: 1600, height: 900, caption: "One photo in, one pixel character out" },
+      { src: daylings_quest_board, alt: "Quest board listing three real-life tasks with their XP and effort points", width: 1600, height: 900, caption: "Plans become quests with XP and effort points" },
+      { src: daylings_trophy, alt: "Memory card for a DJ set with a generated pixel trophy of a DJ deck", width: 1600, height: 900, caption: "Each kept memory gets its own generated trophy" },
+      { src: daylings_google_singapore, alt: "Shared office scene with three pixel characters and a menu offering wave, cheer, coffee and LinkedIn", width: 1600, height: 900, caption: "Shared places: tap another player to wave or open their LinkedIn" }],
+    sections: [{"heading": "What it is", "body": ["You tell Daylings your plans and it turns them into quests. Finishing one in real life earns XP, raises one of six life stats and can open a new room: the first fitness quest unlocks the Fitness Studio.", "Moments you choose to keep go on a shelf as memories, each with a pixel trophy drawn for it."]}, {"heading": "The hackathon", "body": ["Built in one day, 5 December 2026, at JustBuildLah, a Gemini hackathon hosted by Google Singapore. The rules: Gemini does real work in the product, it deploys on Cloud Run, and the demo fits in three minutes.", "We were a team of two working with AI coding agents. I ran the backend, the Gemini calls and the deployments; design and front-end work came in as pull requests that I tested and merged."]}, {"heading": "Where Gemini does the work", "body": ["Gemini redraws your photo as the pixel avatar, draws a trophy for each memory, turns spoken plans into quests through Gemini Live, and writes the end-of-week reflection. The demo video's narration is Gemini text-to-speech too.", "Google sign-in is optional and read-only: Calendar events and Gmail can become quest suggestions, and nothing is sent or changed."]}, {"heading": "Playing together", "body": ["Shared places such as the Google Singapore office show other players moving in real time once you opt in. Tap someone to wave, cheer, or open the LinkedIn link they chose to share."]}, {"heading": "Hosting", "body": ["For the event it ran on Cloud Run with Firestore. It now runs in a container on my own server with file storage, from the same repository."]}],
+    highlights: [{"value": "1 day", "label": "idea to live demo"}, {"value": "6", "label": "life stats"}],
+  },
   {
     slug: "bank-complaints",
     title: "Bank complaint text mining",
