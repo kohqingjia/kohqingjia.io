@@ -1,6 +1,10 @@
 // OWNER: Claude. Generated once from the old Markdown files, now hand-edited.
 // Facts follow QJ's résumé honesty rules: never invent numbers or dates.
 import type { Project } from './types';
+import quantum_home from '../assets/projects/quantum-intent/home.webp';
+import quantum_concentration from '../assets/projects/quantum-intent/concentration.webp';
+import quantum_methodology from '../assets/projects/quantum-intent/methodology.webp';
+import quantum_dashboard_sealed from '../assets/projects/quantum-intent/dashboard-sealed.webp';
 import bank_complaints_topic_heatmap from '../assets/projects/bank-complaints/topic-heatmap.webp';
 import bank_complaints_classification_results from '../assets/projects/bank-complaints/classification-results.webp';
 import bank_complaints_risk_rating from '../assets/projects/bank-complaints/risk-rating.webp';
@@ -363,5 +367,26 @@ export const projects: Project[] = [
       { src: treatsure_mobile, alt: "treatsure.co on a phone", width: 780, height: 1688, caption: "Mobile" }],
     sections: [{"heading": "What it is", "body": ["A bilingual marketing site with a CMS, plus a read-only sales dashboard over more than 1,500 orders a month."]}, {"heading": "What I did", "body": ["Shipped the relaunch in 9 weeks by leading a workflow of Claude Code agents: parallel QA agents on isolated database copies, agent review before every merge, and a translate, critique and refine pipeline for Chinese copy. The owner edits 13 CMS sections alone, and that cut average site-update time by 80%. The dashboard turned hours of monthly Excel reporting into minutes."]}, {"heading": "Trade-off", "body": ["The dashboard deliberately uses no AI. Finance numbers must be deterministic."]}],
     highlights: [{"value": "9 weeks", "label": "to relaunch"}, {"value": "80%", "label": "faster site updates"}, {"value": "1,500+", "label": "orders a month on the dashboard"}],
+  },
+  {
+    slug: "quantum-intent",
+    title: "Quantum Intent",
+    tagline: "An exploratory experiment testing for a statistical link between conscious intention and random binary outcomes.",
+    status: "building",
+    kind: "research",
+    role: "Investigator and builder",
+    start: "2026-12",
+    team: 1,
+    stack: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "SQLAlchemy", "SciPy", "Docker", "Playwright"],
+    links: [{"label": "Open the study site", "href": "https://quantum.kohqingjia.io", "kind": "live"}, {"label": "Read the protocol", "href": "https://quantum.kohqingjia.io/protocol", "kind": "writeup"}],
+    featured: true,
+    order: 5,
+    sprite: "placeholder.svg", // TODO(Codex): draw public/sprites/quantum-intent.svg, then remove this line
+    cover: { src: quantum_home, alt: "Quantum Intent home page asking whether concentrating on a number makes the opposite one come up more often", width: 1600, height: 900 },
+    gallery: [{ src: quantum_concentration, alt: "Full-screen concentration view showing a single large numeral and one line of instruction", width: 1600, height: 900, caption: "Ten seconds on one number, with nothing else on screen" },
+      { src: quantum_methodology, alt: "Methodology page with the analysis plan and a sample-size table for 51, 52 and 55 per cent", width: 1600, height: 900, caption: "The analysis and sample size are fixed before any data" },
+      { src: quantum_dashboard_sealed, alt: "Research dashboard showing that outcome statistics are sealed until 4,200 valid trials are recorded", width: 1600, height: 900, caption: "Results stay sealed, for me too, until the target is reached" }],
+    sections: [{"heading": "The question", "body": ["When I concentrate on one of two possible random outcomes, does the opposite one come up more often than chance? I got curious after reading about the double-slit experiment and the many-worlds interpretation.", "Established quantum mechanics predicts no such effect, and I expect to find none. The project is about asking the question properly, so that the answer comes from data either way."]}, {"heading": "How a trial works", "body": ["The server assigns a number, 0 or 1. I concentrate on it for ten seconds, or stay relaxed in a control trial. Then the server draws one random bit and records whether it matched or opposed the number.", "Some bits come from a hardware quantum random number generator and some from a classical one, to see whether anything differs between them. The source is never swapped when a request fails: that trial is marked invalid instead."]}, {"heading": "Keeping myself honest", "body": ["The hypothesis, exclusion rules, sample size and statistical test are written in a versioned protocol that was registered, with its hash, before the first trial.", "I never see an outcome while the study runs. The server computes no results until the planned number of trials is in, so I cannot stop early on a lucky streak. Finished trials cannot be edited, by the application or in the database."]}, {"heading": "What it can and cannot show", "body": ["The study is sized to detect a large effect, five percentage points, and would miss small ones. The site says so, with the power calculation.", "I cannot verify that each quantum bit was generated during the ten seconds rather than shortly before, so this tests an association with quantum-sourced bits, not influence on a measurement. Nothing here has demonstrated a quantum effect."]}, {"heading": "How I built it", "body": ["I wrote the brief and made the research decisions, and built it with AI coding agents: a FastAPI and PostgreSQL backend, a React front end, and a standalone analysis script that reproduces the dashboard's numbers from the exported data.", "It runs in containers on my own server. Each release is tested in a real browser on desktop and phone sizes before it deploys."]}],
+    highlights: [{"value": "10 s", "label": "of concentration per trial"}, {"value": "4,200", "label": "trials planned before results unlock"}],
   },
 ];
