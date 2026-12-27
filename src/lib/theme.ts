@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 export type Theme = 'light' | 'dark';
 const KEY = 'theme';
 /** Browser UI colour = the page canvas from src/index.css. */
-const THEME_COLOR: Record<Theme, string> = { dark: '#11463a', light: '#c6dfca' };
+const THEME_COLOR: Record<Theme, string> = { dark: '#26262b', light: '#e2e1e4' };
 
 function current(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light';

@@ -15,18 +15,18 @@
 }
 :root {
   color-scheme: light;
-  --felt: #c6dfca;
-  --felt-low: #afcbb6;
-  --ink: #10291f;
-  --ink-2: #2b483c;
-  --line: #93b19c;
+  --felt: #e2e1e4;
+  --felt-low: #cfced3;
+  --ink: #1d1d22;
+  --ink-2: #4a4a52;
+  --line: #b3b2b9;
   --action: #1c2742;
   --on-action: #fff8e8;
   --lamp: #a3281f;
-  --heat-1: #8fb39a;
-  --heat-2: #5c8f72;
-  --heat-3: #2f6a50;
-  --heat-4: #10402f;
+  --heat-1: #e0b9b3;
+  --heat-2: #d08a81;
+  --heat-3: #b9544b;
+  --heat-4: #8f1f18;
 
   --stock: #fff8e8;
   --stock-edge: #d9ccb0;
@@ -35,25 +35,26 @@
   --red: #c2342b;
   --shadow: 0 1px 0 rgb(8 24 20 / 0.35), 0 10px 22px -10px rgb(8 24 20 / 0.55);
 
-  /* Felt nap: a small tile of noise, barely there. */
-  --nap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Felt nap: a tile of light and dark fibres, softer in the light theme. */
+  --nap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.34 0 0 0 -0.143'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n1%29'/%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.41 0 0 0 -0.172'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n2%29'/%3E%3C/svg%3E");
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 :root.dark {
   color-scheme: dark;
-  --felt: #11463a;
-  --felt-low: #0c382e;
+  --felt: #26262b;
+  --felt-low: #1b1b1f;
   --ink: #fbf3df;
-  --ink-2: #c3d7c8;
-  --line: #34695a;
+  --ink-2: #c9c8cc;
+  --line: #4b4b54;
   --action: #fff8e8;
   --on-action: #1c2742;
   --lamp: #f4bd58;
-  --heat-1: #4d7355;
-  --heat-2: #8f8c50;
+  --heat-1: #5c4d33;
+  --heat-2: #8f7340;
   --heat-3: #c0994c;
   --heat-4: #f4bd58;
+  --nap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.6 0 0 0 -0.252'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n1%29'/%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.72 0 0 0 -0.302'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n2%29'/%3E%3C/svg%3E");
 }
 *,
 *::before,
