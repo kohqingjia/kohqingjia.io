@@ -1,38 +1,21 @@
-/* The page is the foreground; only the gutters and whitespace reveal the scene. */
-.home-with-scene {
-  isolation: isolate;
-}
-.home-with-scene
-  :where(
-    .hero,
-    .section-heading,
-    .about-copy,
-    .about-workshop,
-    .journey-panel,
-    .skills-grid,
-    .awards-grid,
-    .awards-notes
-  ) {
-  background-color: var(--canvas);
-}
+/* Drawn at 176 × 208 and enlarged, so the pixel art stays on whole pixels. */
 .scroll-scene {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  contain: strict;
+  position: absolute;
+  right: 0;
+  bottom: -40px;
+  width: 352px;
+  height: 260px;
   overflow: hidden;
+  pointer-events: none;
 }
 .scroll-scene__stage {
   position: absolute;
   right: 0;
-  bottom: 24px;
+  bottom: 0;
   width: 176px;
   height: 208px;
-  opacity: 0.5;
-}
-.dark .scroll-scene__stage {
-  opacity: 0.72;
+  transform: scale(2);
+  transform-origin: 100% 92%;
 }
 .scroll-scene__stage img {
   position: absolute;
@@ -47,7 +30,7 @@
   right: 8px;
   top: 184px;
   height: 2px;
-  background: var(--ink-3);
+  background: var(--ink-2);
 }
 /* The SVG faces meet along one edge; the open triangle stays unobstructed. */
 .scroll-scene__king,
@@ -73,24 +56,13 @@
   top: 124px;
   transform: translateX(0);
 }
-/* A clear ending for the scene where there is no wide desktop gutter. */
-@media (max-width: 1399px) {
-  .home-with-scene {
-    padding-bottom: 128px;
-  }
-}
-@media (max-width: 719px) {
-  .scroll-scene__stage {
-    right: 8px;
-    bottom: 12px;
-    opacity: 0.4;
-  }
-  .dark .scroll-scene__stage {
-    opacity: 0.64;
-  }
-  .scroll-scene__helper,
-  .scroll-scene__ground {
-    display: none;
+/* Without room beside the address, the house stands below the links. */
+@media (max-width: 1240px) {
+  .scroll-scene {
+    position: relative;
+    bottom: auto;
+    margin: 24px auto 0;
+    max-width: 100%;
   }
 }
 /* Defaults above are the completed house: reduced motion and old browsers stay still. */
@@ -99,18 +71,22 @@
     .scroll-scene__king {
       animation: scene-king linear both;
       animation-timeline: scroll(root block);
+      animation-range: calc(100% - 640px) 100%;
     }
     .scroll-scene__jack {
       animation: scene-jack linear both;
       animation-timeline: scroll(root block);
+      animation-range: calc(100% - 640px) 100%;
     }
     .scroll-scene__queen {
       animation: scene-roof linear both;
       animation-timeline: scroll(root block);
+      animation-range: calc(100% - 640px) 100%;
     }
     .scroll-scene__helper {
       animation: scene-helper steps(12, end) both;
       animation-timeline: scroll(root block);
+      animation-range: calc(100% - 640px) 100%;
     }
   }
 }

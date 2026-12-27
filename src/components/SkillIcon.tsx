@@ -28,11 +28,8 @@ const available = new Set([
   'figma',
 ]);
 /** Real brand logo only. Skills without one render as plain text (no fake monograms). */
-export default function SkillIcon({ icon }: { name?: string; icon?: string }) {
+export default function SkillIcon({ icon }: { icon?: string }) {
   if (!icon || !available.has(icon)) return null;
-  return (
-    <span className="skill-icon" aria-hidden="true">
-      <img src={`/icons/${icon}.svg`} alt="" width="20" height="20" loading="lazy" />
-    </span>
-  );
+  const maskImage = `url(/icons/${icon}.svg)`;
+  return <span className="skill-icon" aria-hidden="true" style={{ maskImage, WebkitMaskImage: maskImage }} />;
 }

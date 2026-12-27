@@ -63,7 +63,6 @@ export const projects: Project[] = [
     links: [{"label": "Play it", "href": "https://daylings.kohqingjia.io", "kind": "live"}, {"label": "Source on GitHub", "href": "https://github.com/kohqingjia/qjxseljbl", "kind": "repo"}],
     featured: true,
     order: 4,
-    sprite: "placeholder.svg", // TODO(Codex): draw public/sprites/daylings.svg, then remove this line
     cover: { src: daylings_home, alt: "Daylings home room: a pixel character beside a desk, bed and window, with the quest list and action dock", width: 1600, height: 900 },
     gallery: [{ src: daylings_avatar, alt: "Sign-up screen showing a pixel portrait drawn from a photo", width: 1600, height: 900, caption: "One photo in, one pixel character out" },
       { src: daylings_quest_board, alt: "Quest board listing three real-life tasks with their XP and effort points", width: 1600, height: 900, caption: "Plans become quests with XP and effort points" },
@@ -381,7 +380,6 @@ export const projects: Project[] = [
     links: [{"label": "Open the study site", "href": "https://quantum.kohqingjia.io", "kind": "live"}, {"label": "Read the protocol", "href": "https://quantum.kohqingjia.io/protocol", "kind": "writeup"}],
     featured: true,
     order: 5,
-    sprite: "placeholder.svg", // TODO(Codex): draw public/sprites/quantum-intent.svg, then remove this line
     cover: { src: quantum_home, alt: "Quantum Intent home page asking whether concentrating on a number makes the opposite one come up more often", width: 1600, height: 900 },
     gallery: [{ src: quantum_concentration, alt: "Full-screen concentration view showing a single large numeral and one line of instruction", width: 1600, height: 900, caption: "Ten seconds on one number, with nothing else on screen" },
       { src: quantum_methodology, alt: "Methodology page with the analysis plan and a sample-size table for 51, 52 and 55 per cent", width: 1600, height: 900, caption: "The analysis and sample size are fixed before any data" },

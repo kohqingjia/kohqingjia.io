@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 export default function Sprite({
   slug,
   file,
@@ -10,25 +9,16 @@ export default function Sprite({
   size?: 64 | 128 | 256;
   eager?: boolean;
 }) {
-  const src = file?.startsWith('/')
-    ? file
-    : `/sprites/${file || `${slug}.svg`}`;
+  const src = file?.startsWith('/') ? file : `/sprites/${file || `${slug}.svg`}`;
   return (
     <img
-      className={`sprite ${size === 64 ? 'sprite--sm' : 'sprite--lg'}`}
+      className="sprite"
       src={src}
       alt=""
       width={size}
       height={size}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      style={
-        {
-          width: size,
-          height: size,
-          viewTransitionName: `sprite-${slug}`,
-        } as CSSProperties
-      }
     />
   );
 }

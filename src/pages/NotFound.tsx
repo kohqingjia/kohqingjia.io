@@ -1,18 +1,21 @@
 import { Link } from 'react-router';
-import Sprite from '../components/Sprite';
 export default function NotFound() {
   return (
     <section className="not-found page-width">
-      <Sprite slug="not-found" file="placeholder.svg" size={128} eager />
-      <p className="eyebrow">404</p>
-      <h1>No page lives here</h1>
+      <span className="court__back not-found__card" aria-hidden="true">
+        <span>404</span>
+      </span>
       <div>
-        <Link className="button button--primary" to="/projects">
-          See every project<span aria-hidden="true">↗</span>
-        </Link>
-        <Link className="button" to="/">
-          Go home
-        </Link>
+        <h1>That card isn't in the deck</h1>
+        <p>The page may have moved, or the link has a typo.</p>
+        <p className="hero__actions">
+          <Link className="button button--primary" to="/projects">
+            See every project
+          </Link>
+          <Link className="button" to="/">
+            Go home
+          </Link>
+        </p>
       </div>
     </section>
   );
