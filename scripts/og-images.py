@@ -10,7 +10,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / "src/data/projects.ts").read_text()
 imports = dict(re.findall(r"^import (\w+) from '\.\./(assets/[^']+)';", src, re.M))
 out = root / "public/og"; out.mkdir(exist_ok=True)
-W, H, PAD, BG = 1200, 630, 56, (17, 70, 58)  # dark theme felt
+W, H, PAD, BG = 1200, 630, 56, (38, 38, 43)  # dark theme felt
 
 for block in re.split(r"\n  \{\n", src)[1:]:
     slug = re.search(r'slug: "([^"]+)"', block)
