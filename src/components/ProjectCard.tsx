@@ -1,69 +1,42 @@
-import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import type { Project } from '../data/types';
 import { statusLabel } from '../data/site';
 import { projectPeriod } from '../lib/projects';
+import { rankOf, suitOf } from '../lib/deck';
+import CardIndex from './CardIndex';
 import Sprite from './Sprite';
-export default function ProjectCard({
-  project: p,
-  index = 0,
-}: {
-  project: Project;
-  index?: number;
-}) {
+/** A project's full card in the deck. The whole card links to its page. */
+export default function ProjectCard({ project: p }: { project: Project }) {
+  const suit = suitOf[p.kind];
   return (
-    <article
-      className="project-card"
-      data-station
-      style={{ '--i': index } as CSSProperties}
-      data-status={p.status}
-      data-kind={p.kind}
-    >
-      <div className={`project-card__visual ${p.cover ? '' : 'project-card__visual--object'}`}>
-        {p.cover && (
-          <div className="project-card__preview">
-            <img
-              src={p.cover.src}
-              alt=""
-              width={p.cover.width}
-              height={p.cover.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        )}
-        {!p.cover && (
-          <div className="project-card__sprite">
-            <Sprite slug={p.slug} file={p.sprite} size={128} />
-          </div>
-        )}
-      </div>
-      <div className="project-card__body">
-        <p className="project-card__meta">
-          <span className="status" data-status={p.status}>
-            {statusLabel[p.status]}
-          </span>
-          <span>{projectPeriod(p)}</span>
+    <article className="card project-card" data-suit={suit} style={{ viewTransitionName: `card-${p.slug}` }}>
+      <div className="project-card__top">
+        <CardIndex rank={rankOf(p)} suit={suit} />
+        <p>
+          {p.status === 'building' && <strong>{statusLabel.building}</strong>}
+          {projectPeriod(p)}
         </p>
-        <h3>
-          <Link to={`/${p.slug}`} viewTransition>
-            {p.title}
-          </Link>
-        </h3>
-        <p className="project-card__tagline">{p.tagline}</p>
-        {p.links.length > 0 && (
-          <ul className="project-card__links">
-            {p.links.slice(0, 2).map((l) => (
-              <li key={l.href}>
-                <a href={l.href} data-link-kind={l.kind} rel="noopener">
-                  {l.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      </div>
+      <div className="project-card__art">
+        {p.cover ? (
+          <img
+            src={p.cover.src}
+            alt=""
+            width={p.cover.width}
+            height={p.cover.height}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Sprite slug={p.slug} file={p.sprite} size={128} />
         )}
       </div>
+      <h2>
+        <Link to={`/${p.slug}`} viewTransition>
+          {p.title}
+        </Link>
+      </h2>
+      <p className="project-card__tagline">{p.tagline}</p>
     </article>
   );
 }

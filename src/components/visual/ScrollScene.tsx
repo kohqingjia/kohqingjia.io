@@ -1,6 +1,6 @@
 import './scroll-scene.css';
 
-/** A single background story. The browser's scroll timeline does all the work. */
+/** The page's last beat: K, Q and J build a card house as you reach the end. CSS scroll timeline only. */
 export default function ScrollScene() {
   return (
     <div className="scroll-scene" aria-hidden="true">

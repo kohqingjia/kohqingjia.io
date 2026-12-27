@@ -1,89 +1,63 @@
 import { Link } from 'react-router';
 import { site } from '../data/site';
-import {
-  alsoParticipated,
-  awards,
-  education,
-  experience,
-  skills,
-} from '../data/career';
-import { featuredProjects } from '../lib/projects';
-import ProjectCard from '../components/ProjectCard';
-import GithubActivity from '../components/GithubActivity';
+import { alsoParticipated, awards, education, experience, skills } from '../data/career';
+import { allProjects, featuredProjects } from '../lib/projects';
 import Career from '../components/Career';
-import RoleLine from '../components/RoleLine';
+import GithubActivity from '../components/GithubActivity';
+import Hand from '../components/Hand';
+import NameCards from '../components/NameCards';
 import SkillIcon from '../components/SkillIcon';
-import Sprite from '../components/Sprite';
-import NameDeck from '../components/NameDeck';
 import ScrollScene from '../components/visual/ScrollScene';
 import { useTitle } from '../lib/useTitle';
+
 export default function Home() {
   useTitle(site.name);
   return (
-    <div className="home-with-scene">
-      <ScrollScene />
-      <section
-        className="hero page-width"
-        aria-labelledby="hero-title"
-        data-hero
-      >
-        <div className="hero__copy">
-          <h1 id="hero-title" aria-label={site.name}>
-            {site.name.split(' ').map((word, index) => (
-              <span key={word}>
-                {index > 0 && ' '}
-                <span className="hero__name-word">
-                  <span className="name-initial">{word[0]}</span>
-                  {word.slice(1)}
-                </span>
-              </span>
-            ))}
-          </h1>
-          <RoleLine />
+    <>
+      <section className="hero page-width" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="sr-only">
+          {site.name}
+        </h1>
+        <NameCards />
+        <div className="hero__row">
           <p className="hero__intro">{site.intro}</p>
-          <p className="hero__context">
-            {site.headline} <span aria-hidden="true">/</span> {site.location}
-          </p>
-          <p className="hero__actions">
-            <a className="button button--primary" href="#projects">
-              See my projects<span aria-hidden="true">↘</span>
-            </a>
-            <a className="button" href={site.links.resume}>
-              Résumé
-              <span className="eyebrow" aria-hidden="true">
-                PDF
-              </span>
-              <span className="sr-only"> (PDF)</span>
-            </a>
-          </p>
-        </div>
-        <NameDeck />
-      </section>
-      <section
-        id="about"
-        className="home-section page-width"
-        aria-labelledby="about-title"
-      >
-        <header className="section-heading">
-          <h2 id="about-title">About</h2>
-        </header>
-        <div className="about-grid">
-          <div className="portrait-card">
-            {site.photo ? (
-              <img
-                src={site.photo.square.src}
-                alt={site.photo.alt}
-                width={site.photo.square.width}
-                height={site.photo.square.height}
-                loading="lazy"
-              />
-            ) : (
-              <Sprite slug="qj-profile" file="qj.svg" size={256} />
-            )}
+          <div className="hero__side">
             <p>
-              {site.name}
-              <span className="eyebrow">{site.location}</span>
+              {site.headline}, {site.location}
             </p>
+            <p className="hero__actions">
+              <a className="button button--primary" href="#projects">
+                See my projects
+              </a>
+              <a className="button" href={site.links.resume}>
+                Résumé (PDF)
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" className="home-section page-width" aria-labelledby="projects-title">
+        <header className="split-heading">
+          <h2 id="projects-title">Projects: pick a card</h2>
+          <Link to="/projects" className="text-link">
+            See all {allProjects.length} projects
+          </Link>
+        </header>
+        <Hand projects={featuredProjects} />
+      </section>
+
+      <section id="about" className="home-section page-width" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div className="about-grid">
+          <div className="card portrait">
+            <img
+              src={site.photo.portrait.src}
+              alt={site.photo.alt}
+              width={site.photo.portrait.width}
+              height={site.photo.portrait.height}
+              loading="lazy"
+            />
           </div>
           <div className="about-copy">
             {site.about.map((p) => (
@@ -92,7 +66,7 @@ export default function Home() {
             <dl className="fact-grid">
               {site.facts.map((f) => (
                 <div key={f.label}>
-                  <dt className="eyebrow">{f.label}</dt>
+                  <dt>{f.label}</dt>
                   <dd>{f.value}</dd>
                 </div>
               ))}
@@ -109,142 +83,93 @@ export default function Home() {
         </div>
         <GithubActivity />
       </section>
-      <section
-        id="experience"
-        className="home-section page-width"
-        aria-labelledby="exp-title"
-      >
-        <header className="section-heading">
-          <h2 id="exp-title">Experience and education</h2>
-        </header>
-        <Career experience={experience} education={education} />
-      </section>
-      <section
-        id="projects"
-        className="home-section page-width"
-        aria-labelledby="projects-title"
-        data-line
-      >
-        <header className="section-heading section-heading--split">
-          <div>
-            <h2 id="projects-title">Projects</h2>
-          </div>
-          <Link to="/projects" className="text-link">
-            Every project<span aria-hidden="true">↗</span>
-          </Link>
-        </header>
-        <ul className="project-grid">
-          {featuredProjects.map((p, i) => (
-            <li key={p.slug}>
-              <ProjectCard project={p} index={i} />
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section
-        id="skills"
-        className="home-section page-width"
-        aria-labelledby="skills-title"
-      >
-        <header className="section-heading">
-          <h2 id="skills-title">Skills and tools</h2>
-        </header>
-        <div className="skills-grid">
+
+      <Career experience={experience} education={education} />
+
+      <section id="skills" className="home-section page-width" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills and tools</h2>
+        <dl className="skills">
           {skills.map((g) => (
-            <div className="skill-group" key={g.name}>
-              <h3>{g.name}</h3>
-              <ul>
-                {g.items.map((s) => (
-                  <li key={s.name}>
-                    <SkillIcon name={s.name} icon={s.icon} />
-                    <span>{s.name}</span>
-                  </li>
-                ))}
-              </ul>
+            <div key={g.name}>
+              <dt>{g.name}</dt>
+              <dd>
+                <ul>
+                  {g.items.map((s) => (
+                    <li key={s.name}>
+                      <SkillIcon icon={s.icon} />
+                      {s.name}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
-      <section
-        id="awards"
-        className="home-section page-width"
-        aria-labelledby="awards-title"
-      >
-        <header className="section-heading">
-          <h2 id="awards-title">Hackathons and awards</h2>
-        </header>
-        <ul className="awards-grid">
+
+      <section id="awards" className="home-section page-width" aria-labelledby="awards-title">
+        <h2 id="awards-title">Hackathons and awards</h2>
+        <ul className="awards">
           {awards.map((a) => (
             <li key={a.title}>
-              <span className="award-year">{a.year}</span>
-              <div>
-                <h3>
-                  {a.project ? (
-                    <Link to={`/${a.project}`}>
-                      {a.title}
-                      <span aria-hidden="true"> ↗</span>
-                    </Link>
-                  ) : (
-                    a.title
-                  )}
-                </h3>
-                <p>{a.detail}</p>
-              </div>
+              <h3>
+                {a.project ? (
+                  <Link className="text-link" to={`/${a.project}`}>
+                    {a.title}
+                  </Link>
+                ) : (
+                  a.title
+                )}
+              </h3>
+              <p>{a.detail}</p>
             </li>
           ))}
         </ul>
         <p className="awards-notes">
-          <span>Also participated in</span>
-          {alsoParticipated.map((a) =>
-            a.project ? (
-              <Link key={a.title} to={`/${a.project}`}>
-                {a.title}
-              </Link>
-            ) : (
-              <span key={a.title}>{a.title}</span>
-            ),
-          )}
+          Also took part in{' '}
+          {alsoParticipated.map((a, i) => (
+            <span key={a.title}>
+              {i > 0 && ' and '}
+              {a.project ? (
+                <Link className="text-link" to={`/${a.project}`}>
+                  {a.title}
+                </Link>
+              ) : (
+                a.title
+              )}
+            </span>
+          ))}
+          .
         </p>
       </section>
-      <section
-        id="contact"
-        className="home-section page-width"
-        aria-labelledby="contact-title"
-      >
-        <div className="contact-card">
-          <h2 id="contact-title">Get in touch</h2>
-          <p className="contact-intro">
-            {site.openTo}. Based in {site.location}.
-          </p>
-          <ul className="contact-links">
-            <li>
-              <a href={`mailto:${site.links.email}`}>
-                <span className="eyebrow">Email</span>
-                <span>{site.links.email}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={site.links.linkedin} rel="me">
-                <span>LinkedIn</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={site.links.github} rel="me">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li>
-              <a href={site.links.resume}>
-                <span>Résumé (PDF)</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+
+      <section id="contact" className="home-section page-width contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>
+          {site.openTo}. Based in {site.location}.
+        </p>
+        <a className="contact__email" href={`mailto:${site.links.email}`}>
+          {site.links.email}
+        </a>
+        <ul className="contact__links">
+          <li>
+            <a className="text-link" href={site.links.linkedin} rel="me">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className="text-link" href={site.links.github} rel="me">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a className="text-link" href={site.links.resume}>
+              Résumé (PDF)
+            </a>
+          </li>
+        </ul>
+        <ScrollScene />
       </section>
-    </div>
+    </>
   );
 }

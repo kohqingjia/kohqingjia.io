@@ -86,6 +86,10 @@ line([(13,25),(17,21),(21,23),(27,13)],'K',3);line([(14,25),(18,21),(22,23),(28,
 new();box(3,9,16,15,'C');r(6,12,10,9,'K');r(7,13,8,7,None);r(4,10,12,2,'P');box(13,14,16,15,'G');r(16,17,10,9,'K');r(17,18,8,7,None);r(14,15,12,2,'W');r(14,18,3,5,'C');r(13,18,1,5,'K');r(17,18,1,5,'K');line([(20,7),(23,10),(29,3)],'K',3);line([(21,7),(23,9),(29,3)],'S');save('knotty','Interlocking loops with a usability check')
 # QJ's portrait reference: short dark hair, smile, black tee, bag and denim shorts.
 new();r(12,2,8,1,'K');r(10,3,12,3,'K');box(10,5,12,10,'P');r(11,5,10,2,'K');r(10,6,2,3,'K');r(13,9,1,2,'K');r(18,9,1,2,'K');r(13,12,6,2,'K');r(14,12,4,1,'W');r(13,15,6,1,'C');box(8,16,16,9,'K');r(12,18,6,1,'W');r(13,20,4,1,'W');box(5,17,4,8,'P');box(24,17,4,8,'P');line([(21,16),(19,20),(15,24)],'B');box(10,22,7,5,'K');r(11,23,4,1,'L');box(10,25,12,4,'L');r(15,26,2,3,'K');r(11,29,3,1,'P');r(18,29,3,1,'P');r(9,30,6,2,'K');r(17,30,6,2,'K');r(9,30,5,1,'W');r(17,30,5,1,'W');r(10,30,1,1,'S');r(19,30,1,1,'G');save('qj','QJ with a black tee, denim shorts and white Crocs')
+# A trophy shelf over the little Daylings character.
+new();box(4,14,24,4,'G');r(5,15,22,1,'P');box(8,4,8,7,'G');r(9,5,2,4,'W');r(6,5,2,1,'K');r(6,5,1,4,'K');r(6,8,2,1,'K');r(16,5,2,1,'K');r(17,5,1,4,'K');r(16,8,2,1,'K');r(11,11,2,1,'K');r(9,12,6,2,'K');box(20,7,5,7,'S');r(21,8,1,4,'W');r(12,18,8,3,'K');r(11,20,10,3,'K');box(11,20,10,7,'P');r(12,20,8,2,'K');r(12,22,2,1,'K');r(13,23,1,2,'K');r(18,23,1,2,'K');r(15,25,2,1,'C');box(10,26,12,5,'B');r(14,27,4,1,'L');save('daylings','Daylings character under a trophy shelf')
+# Two possible outcomes, side by side: 0 and 1.
+new();box(2,6,13,20,'W');box(17,6,13,20,'B');r(6,10,5,12,'K');r(5,11,7,10,'K');r(7,12,3,8,'W');r(22,10,3,11,'W');r(20,12,2,2,'W');r(20,20,7,2,'W');save('quantum-intent','The two outcomes, 0 and 1')
 # Fallback is a toolbox, rather than an unfinished square.
 new();box(11,4,10,6,'B');r(13,6,6,3,None);box(4,9,24,19,'B');r(5,10,22,3,'L');r(5,24,22,3,'B');r(5,17,22,1,'K');box(14,15,5,7,'G');r(15,16,3,1,'W');r(7,11,2,4,'W');save('placeholder','Toolbox for a project in progress')
-print('Wrote 15 project sprites, portrait-based avatar and toolbox fallback')
+print('Wrote 17 project sprites, portrait-based avatar and toolbox fallback')

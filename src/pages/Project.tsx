@@ -2,7 +2,8 @@ import { Link, useParams } from 'react-router';
 import { site, statusLabel } from '../data/site';
 import { neighbours, projectPeriod, projectBySlug } from '../lib/projects';
 import { useTitle } from '../lib/useTitle';
-import Sprite from '../components/Sprite';
+import { kindLabel } from '../lib/deck';
+import CardFace from '../components/CardFace';
 import Shot from '../components/Shot';
 import NotFound from './NotFound';
 export default function ProjectPage() {
@@ -18,29 +19,33 @@ export default function ProjectPage() {
       data-kind={p.kind}
     >
       <p className="project__address">
-        <Link to="/projects">
-          <span aria-hidden="true">← </span>All projects
+        <Link className="text-link" to="/projects" viewTransition>
+          All projects
         </Link>
       </p>
       <header className="project__head">
-        <div className="project__art">
-          <Sprite slug={p.slug} file={p.sprite} size={128} eager />
+        <div className="project__art" style={{ viewTransitionName: `card-${p.slug}` }}>
+          <CardFace project={p} showTitle={false} eager />
         </div>
         <div className="project__summary">
-          <p className="project__meta">
+          <p className="meta">
             <span className="status" data-status={p.status}>
               {statusLabel[p.status]}
             </span>
-            <span>
-              {projectPeriod(p)}
-            </span>
+            <span>{kindLabel[p.kind]}</span>
+            <span>{projectPeriod(p)}</span>
             {p.team && <span>Team of {p.team}</span>}
           </p>
           <h1>{p.title}</h1>
           <p className="project__tagline">{p.tagline}</p>
           <p className="project__role">
             {p.role}
-            {p.org && ` · ${p.org}`}
+            {p.org && (
+              <>
+                <br />
+                {p.org}
+              </>
+            )}
           </p>
           {p.links.length > 0 && (
             <ul className="project__links">
@@ -53,7 +58,6 @@ export default function ProjectPage() {
                     rel="noopener"
                   >
                     {l.label}
-                    <span aria-hidden="true">↗</span>
                   </a>
                 </li>
               ))}
@@ -62,7 +66,7 @@ export default function ProjectPage() {
         </div>
       </header>
       {p.highlights.length > 0 && (
-        <dl className="project__highlights">
+        <dl className="figures project__highlights">
           {p.highlights.map((h) => (
             <div key={h.label}>
               <dt>{h.label}</dt>
@@ -113,24 +117,18 @@ export default function ProjectPage() {
         </section>
       )}
       <nav className="project__pager" aria-label="More projects">
-        {prev ? (
-          <Link to={`/${prev.slug}`} viewTransition>
-            <span className="eyebrow">← Previous project</span>
-            {prev.title}
-          </Link>
-        ) : (
-          <span />
-        )}
-        <Link className="project__all" to="/projects">
-          All projects
-        </Link>
-        {next ? (
-          <Link to={`/${next.slug}`} viewTransition>
-            <span className="eyebrow">Next project →</span>
-            {next.title}
-          </Link>
-        ) : (
-          <span />
+        {[prev, next].map((q, i) =>
+          q ? (
+            <Link key={q.slug} to={`/${q.slug}`} viewTransition>
+              <CardFace project={q} showTitle={false} />
+              <span>
+                <small>{i ? 'Next project' : 'Previous project'}</small>
+                {q.title}
+              </span>
+            </Link>
+          ) : (
+            <span key={i} />
+          ),
         )}
       </nav>
     </article>
